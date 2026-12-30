@@ -1,0 +1,411 @@
+/* ────────────────────────────────────────────────────────────
+   SQL Sensi — Global Styles
+   Design System: V2 light theme (approved 2026-10-21)
+   Brand: #086288 deep blue · #4D8DBA mid blue · #97D7FF sky · #FFEFC4 cream
+   Rules: #4D8DBA is for borders/labels only (too light for small text);
+          #97D7FF and #FFEFC4 carry dark ink text only.
+──────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ─── CSS Custom Properties ────────────────────────────────── */
+:root {
+  /* Brand */
+  --brand-deep:           #086288;
+  --brand-mid:            #4D8DBA;
+  --brand-sky:            #97D7FF;
+  --brand-cream:          #FFEFC4;
+  --brand-ink:            #0E2A38;
+
+  /* Colors (same names as V1, new values) */
+  --color-bg-page:        #FFF9EA;   /* page background (cream) */
+  --color-bg-base:        #F7FAFC;   /* inset panels inside cards: inputs, tables, chart areas */
+  --color-bg-surface:     #FFFFFF;   /* cards, header */
+  --color-bg-elevated:    #F4F8FB;   /* inner panels, inputs */
+  --color-bg-overlay:     #EAF7FF;
+  --color-bg-hover:       #EAF4FA;
+
+  --color-border:         #E3EDF3;
+  --color-border-strong:  #B9CFDC;
+
+  --color-text-primary:   #0E2A38;
+  --color-text-secondary: #4A6272;   /* 6.4:1 on white */
+  --color-text-muted:     #5E7380;   /* 5:1 on white */
+  --color-text-disabled:  #8A9BA6;   /* disabled controls only */
+
+  --color-accent:         #086288;
+  --color-accent-hover:   #064B69;
+  --color-accent-muted:   #EAF7FF;
+  --color-on-accent:      #FFFFFF;
+
+  --color-success:        #1A6E3F;
+  --color-success-muted:  #E6F4EC;
+  --color-warning:        #7A5200;
+  --color-warning-muted:  #FFEFC4;
+  --color-danger:         #B42318;
+  --color-danger-muted:   #FDE8E4;
+  --color-info:           #1F5F8B;
+  --color-info-muted:     #EAF7FF;
+
+  /* Sidebar (deep blue) */
+  --color-sidebar-bg:          #086288;
+  --color-sidebar-text:        #FFFFFF;
+  --color-sidebar-text-muted:  #FFEFC4;
+  --color-sidebar-hover:       #0A5577;
+  --color-sidebar-active-bg:   #97D7FF;
+  --color-sidebar-active-text: #0E2A38;
+
+  /* Code blocks stay dark ink with light text */
+  --color-code-bg:        #0E2A38;
+  --color-code-text:      #F2F7FA;
+
+  /* SQL Syntax (on --color-code-bg) */
+  --color-sql-keyword:    #97D7FF;
+  --color-sql-function:   #B8E2FF;
+  --color-sql-string:     #FFEFC4;
+  --color-sql-number:     #FFC48A;
+  --color-sql-comment:    #8FA9B8;
+
+  /* Chart series — validated categorical order (dataviz validator, light surface) */
+  --chart-1: #0a6fa8;
+  --chart-2: #eb6834;
+  --chart-3: #1baf7a;
+  --chart-4: #eda100;
+  --chart-5: #e87ba4;
+  --chart-6: #008300;
+  --chart-7: #6250d6;
+  --chart-8: #e34948;
+  --chart-grid: #E3EDF3;
+  --chart-axis: #4A6272;
+
+  /* Hover / press feedback */
+  --hover-tint:         rgba(8, 98, 136, 0.07);
+  --press-tint:         rgba(8, 98, 136, 0.13);
+  --hover-tint-on-dark: rgba(255, 255, 255, 0.12);
+  --press-tint-on-dark: rgba(255, 255, 255, 0.2);
+  --ease-out:           cubic-bezier(0.2, 0, 0, 1);
+
+  /* Typography */
+  --font-sans:   'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:   'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Sizing */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows (soft, ink-tinted) */
+  --shadow-sm:  0 1px 2px rgba(14, 42, 56, 0.06);
+  --shadow-md:  0 4px 12px rgba(14, 42, 56, 0.08);
+  --shadow-lg:  0 8px 32px rgba(14, 42, 56, 0.12);
+  --shadow-xl:  0 16px 48px rgba(14, 42, 56, 0.16);
+  --shadow-accent: 0 0 0 3px rgba(8, 98, 136, 0.18);
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow:   400ms ease;
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --header-height: 56px;
+}
+
+/* ─── Reset ────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Base ─────────────────────────────────────────────────── */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* ─── Selection ────────────────────────────────────────────── */
+::selection {
+  background: var(--brand-sky);
+  color: var(--brand-ink);
+}
+
+/* ─── Focus ────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Auth inputs (login/register) ─────────────────────────── */
+.auth-input {
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.auth-input::placeholder {
+  color: var(--color-text-muted);
+}
+.auth-input:focus {
+  outline: none;
+  border-color: var(--brand-deep);
+  box-shadow: var(--shadow-accent);
+}
+
+/* ─── Links ────────────────────────────────────────────────── */
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* ─── Code / Mono ──────────────────────────────────────────── */
+code, pre, kbd {
+  font-family: var(--font-mono);
+}
+
+/* ─── Typography Scale ─────────────────────────────────────── */
+h1 { font-size: 2rem;    font-weight: 700; line-height: 1.2; }
+h2 { font-size: 1.5rem;  font-weight: 600; line-height: 1.3; }
+h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+h4 { font-size: 1rem;    font-weight: 600; line-height: 1.5; }
+h5 { font-size: 0.875rem;font-weight: 600; line-height: 1.5; }
+h6 { font-size: 0.75rem; font-weight: 600; line-height: 1.5; }
+
+/* ─── Utility Classes ──────────────────────────────────────── */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.text-muted    { color: var(--color-text-secondary); }
+.text-danger   { color: var(--color-danger); }
+.text-success  { color: var(--color-success); }
+.text-warning  { color: var(--color-warning); }
+.text-accent   { color: var(--color-accent); }
+.text-mono     { font-family: var(--font-mono); }
+
+/* ─── Animations ───────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in { animation: fadeIn var(--transition-normal) forwards; }
+.animate-spin    { animation: spin 1s linear infinite; }
+.animate-pulse   { animation: pulse 2s ease infinite; }
+
+/* ─── Sidebar Navigation (deep blue) ───────────────────────── */
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.625rem 0.75rem;
+  box-sizing: border-box;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-sidebar-text);
+  background-color: transparent;
+  text-decoration: none;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 100ms var(--ease-out);
+}
+
+/* ChatGPT / Claude style: a soft rounded highlight fades in under the item */
+.sidebar-nav-item:hover {
+  background-color: var(--hover-tint-on-dark);
+  color: var(--color-sidebar-text);
+}
+
+.sidebar-nav-item:active {
+  background-color: var(--press-tint-on-dark);
+  transform: scale(0.985);
+}
+
+.sidebar-nav-item.active,
+.sidebar-nav-item.active:hover {
+  font-weight: 600;
+  color: var(--color-sidebar-active-text);
+  background-color: var(--color-sidebar-active-bg);
+}
+
+.sidebar-nav-item .icon-container {
+  color: inherit;
+  display: flex;
+  align-items: center;
+  opacity: 0.82;
+  transition: opacity 150ms var(--ease-out);
+}
+
+.sidebar-nav-item:hover .icon-container,
+.sidebar-nav-item.active .icon-container {
+  opacity: 1;
+}
+
+/* Small icon buttons on the sidebar (sign out) */
+.sidebar-icon-btn {
+  transition: background-color 150ms var(--ease-out);
+}
+.sidebar-icon-btn:hover {
+  background-color: var(--hover-tint-on-dark);
+}
+.sidebar-icon-btn:active {
+  background-color: var(--press-tint-on-dark);
+}
+
+.sidebar-nav-item:focus-visible {
+  outline: 2px solid var(--brand-cream);
+  outline-offset: 2px;
+}
+
+/* ─── Card Hover Effects ───────────────────────────────────── */
+.card {
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+}
+
+.card.hoverable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
+}
+
+/* ─── Button Hover / Press ─────────────────────────────────── */
+/* Buttons set their colours inline, so hover uses filter (solid variants)
+   or an inset tint layer (light variants) — both sit on top of inline styles. */
+.btn {
+  transition: filter 150ms var(--ease-out), box-shadow 150ms var(--ease-out), transform 100ms var(--ease-out), opacity 150ms var(--ease-out);
+}
+.btn[data-variant='primary']:not(:disabled):hover,
+.btn[data-variant='danger']:not(:disabled):hover {
+  filter: brightness(0.9);
+}
+.btn[data-variant='secondary']:not(:disabled):hover,
+.btn[data-variant='outline']:not(:disabled):hover,
+.btn[data-variant='ghost']:not(:disabled):hover {
+  box-shadow: inset 0 0 0 999px var(--hover-tint);
+}
+.btn[data-variant='secondary']:not(:disabled):active,
+.btn[data-variant='outline']:not(:disabled):active,
+.btn[data-variant='ghost']:not(:disabled):active {
+  box-shadow: inset 0 0 0 999px var(--press-tint);
+}
+.btn:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* ─── Hoverable Rows & Items ───────────────────────────────── */
+/* For clickable list rows, tree items and links styled as rows.
+   The inset shadow tints any inline background without replacing it. */
+.hover-row {
+  cursor: pointer;
+  transition: box-shadow 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+.hover-row:hover {
+  box-shadow: inset 0 0 0 999px var(--hover-tint);
+}
+.hover-row:active {
+  box-shadow: inset 0 0 0 999px var(--press-tint);
+}
+
+/* Data tables: highlight the row under the pointer */
+.data-table tbody tr {
+  transition: background-color 120ms var(--ease-out);
+}
+.data-table tbody tr:hover {
+  background-color: var(--color-bg-hover);
+}
+
+/* Header connection pill */
+.header-pill {
+  transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+.header-pill:hover {
+  border-color: var(--brand-deep) !important;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Controls on the deep-blue hero */
+.on-dark-chip {
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+.on-dark-chip:hover {
+  background-color: var(--hover-tint-on-dark) !important;
+  border-color: var(--brand-cream) !important;
+}
+.on-dark-chip:active {
+  background-color: var(--press-tint-on-dark) !important;
+}
+.solid-hover {
+  transition: filter 150ms var(--ease-out), transform 100ms var(--ease-out);
+}
+.solid-hover:not(:disabled):hover {
+  filter: brightness(0.95);
+}
+.solid-hover:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* ─── Reduced Motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .card.hoverable:hover,
+  .btn:not(:disabled):active,
+  .sidebar-nav-item:active,
+  .solid-hover:active {
+    transform: none;
+  }
+}
